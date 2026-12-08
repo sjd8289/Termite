@@ -197,7 +197,7 @@ def add_header(
         Inches(7.12),
         Inches(0.7),
         Inches(0.26),
-        f"{slide_num} / 11",
+        f"{slide_num} / 10",
         size=9,
         color=TEXT_DIM,
         align=PP_ALIGN.RIGHT,
@@ -746,79 +746,13 @@ def build_slide_6_architecture(prs: Presentation) -> None:
         add_text(slide, x + Inches(0.16), Inches(6.28), tw - Inches(0.32), Inches(0.55), body, size=10, color=TEXT_MUTED)
 
 
-def build_slide_7_method_validation(prs: Presentation) -> None:
-    slide = prs.slides.add_slide(prs.slide_layouts[6])
-    add_header(
-        slide,
-        "06 · Structural Method & Validation",
-        "Top-down load path, Eurocode 2 checks, and benchmark accuracy",
-        7,
-        HM_GREEN,
-    )
-
-    # Left: 5-step analysis pipeline
-    add_rect(slide, Inches(0.65), Inches(1.2), Inches(6.05), Inches(5.65), CARD_BG, BORDER)
-    add_text(
-        slide,
-        Inches(0.88),
-        Inches(1.36),
-        Inches(5.6),
-        Inches(0.32),
-        "INSIDE THE ANALYSIS (TOP-DOWN PROGRESSIVE LOOP)",
-        size=11,
-        color=HM_BLUE,
-        bold=True,
-    )
-    steps = [
-        ("1 · Recognise", "Upright bounding box proportions classify posts (columns/walls) vs. plates (slabs/beams/blocks)."),
-        ("2 · Contacts (3 cm)", "Elements within 3 cm touch; lower posts carry upper plates and columns passing slab undersides."),
-        ("3 · Load Path & EC2", "Slabs solved as grillages on real supports; checked for bending, punching, crushing & buckling."),
-        ("4 · Progressive Rounds", "Failed columns/walls are removed; broken slab zones are cut; re-analysed until nothing new fails."),
-        ("5 · Collapse Plan", "Building cut into ~200 pieces; joints break at failure times while sound joints hold 3× load."),
-    ]
-    for idx, (s_title, s_body) in enumerate(steps):
-        y = Inches(1.8) + idx * Inches(0.98)
-        add_rect(slide, Inches(0.88), y, Inches(5.6), Inches(0.86), CARD_ALT, BORDER)
-        add_text(slide, Inches(1.04), y + Inches(0.08), Inches(5.28), Inches(0.28), s_title, size=12, color=HM_YELLOW, bold=True)
-        add_text(slide, Inches(1.04), y + Inches(0.36), Inches(5.28), Inches(0.44), s_body, size=11, color=TEXT_MUTED)
-
-    # Right: Validation summary
-    add_rect(slide, Inches(6.95), Inches(1.2), Inches(5.73), Inches(5.65), CARD_BG, BORDER)
-    add_text(
-        slide,
-        Inches(7.18),
-        Inches(1.36),
-        Inches(5.3),
-        Inches(0.32),
-        "VALIDATION AGAINST HAND CALCS & PHYSICS",
-        size=11,
-        color=HM_GREEN,
-        bold=True,
-    )
-    checks = [
-        ("Beam strip vs. 5qL⁴/384EI & qL²/8", "0.00 % off"),
-        ("Square plate vs. Navier solution", "2.2 % off"),
-        ("3-storey equilibrium (reactions = loads)", "Exact"),
-        ("Punching shear vs. EC2 6.4 hand calc", "129 % vs 130 %"),
-        ("Same frame rotated 30°", "Identical"),
-        ("Sound 4-storey building in physics", "Stands (16 mm sag)"),
-        ("Column removed / soft storey", "Roof drops 11 m"),
-    ]
-    for idx, (chk, res) in enumerate(checks):
-        y = Inches(1.82) + idx * Inches(0.7)
-        row_bg = CARD_ALT if idx % 2 == 0 else CARD_BG
-        add_rect(slide, Inches(7.18), y, Inches(5.28), Inches(0.58), row_bg, BORDER)
-        add_text(slide, Inches(7.32), y + Inches(0.13), Inches(3.55), Inches(0.32), chk, size=11, color=TEXT_MAIN)
-        add_text(slide, Inches(10.85), y + Inches(0.13), Inches(1.48), Inches(0.32), res, size=11, color=HM_GREEN, bold=True, align=PP_ALIGN.RIGHT)
-
-
 def build_slide_8_gallery(prs: Presentation) -> None:
     slide = prs.slides.add_slide(prs.slide_layouts[6])
     add_header(
         slide,
-        "07 · Failure Gallery",
+        "06 · Failure Gallery",
         "Four ways to bring the same 4-storey building down",
-        8,
+        7,
         HM_PURPLE,
     )
 
@@ -845,9 +779,9 @@ def build_slide_9_heatmap(prs: Presentation) -> None:
     slide = prs.slides.add_slide(prs.slide_layouts[6])
     add_header(
         slide,
-        "08 · The Heatmap",
+        "07 · The Heatmap",
         "Grillage solver reveals punching shear around columns",
-        9,
+        8,
         HM_YELLOW,
     )
 
@@ -890,9 +824,9 @@ def build_slide_10_limits_next(prs: Presentation) -> None:
     slide = prs.slides.add_slide(prs.slide_layouts[6])
     add_header(
         slide,
-        "09 · Limits & Next Steps",
+        "08 · Limits & Next Steps",
         "Clear engineering boundaries and where Termite goes next",
-        10,
+        9,
         HM_RED,
     )
 
@@ -956,7 +890,6 @@ def main() -> None:
     build_slide_4_workflow(prs)
     build_slide_5_components(prs)
     build_slide_6_architecture(prs)
-    build_slide_7_method_validation(prs)
     build_slide_8_gallery(prs)
     build_slide_9_heatmap(prs)
     build_slide_10_limits_next(prs)
