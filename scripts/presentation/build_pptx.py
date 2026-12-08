@@ -939,7 +939,7 @@ def build_slide_11_closing(prs: Presentation) -> None:
 
     add_rect(slide, Inches(2.65), Inches(4.65), Inches(8.03), Inches(1.65), CARD_BG, BORDER)
     add_text(slide, Inches(2.9), Inches(4.82), Inches(7.53), Inches(0.4), "Jerome Eid  &  Soumyajyoti Datta", size=18, color=TEXT_MAIN, bold=True, align=PP_ALIGN.CENTER)
-    add_text(slide, Inches(2.9), Inches(5.26), Inches(7.53), Inches(0.35), "IAAC · Master in Advanced Computation for Architecture & Design · 9 December 2026", size=12, color=TEXT_MUTED, align=PP_ALIGN.CENTER)
+    add_text(slide, Inches(2.9), Inches(5.26), Inches(7.53), Inches(0.35), "IAAC · Master in AI for Architecture · 9 December 2026", size=12, color=TEXT_MUTED, align=PP_ALIGN.CENTER)
     add_text(slide, Inches(2.9), Inches(5.68), Inches(7.53), Inches(0.38), "github.com/iaac-maai/Termite", size=14, color=HM_BLUE, bold=True, align=PP_ALIGN.CENTER)
 
     add_heatmap_bar(slide, top=Inches(7.42), height=Inches(0.08))
